@@ -1,0 +1,28 @@
+# Number of competitors (1-10)
+num_competitors = 10
+
+# CIDR block allowed for RDP/SSH/services access
+# Use 0.0.0.0/0 for public access or restrict to specific IP/range
+allowed_cidr = "0.0.0.0/0"
+
+# AWS Region
+aws_region = "us-east-1"
+
+# AMI IDs - Replace with your actual AMI IDs
+dc_ami           = "ami-xxxxxxxxxxxxxxxxx"  # Windows Server 2022 with AD DS role
+win_client_ami   = "ami-xxxxxxxxxxxxxxxxx"  # Clean Windows Server 2022
+linux_client_ami = "ami-xxxxxxxxxxxxxxxxx"  # Ubuntu 24.04 with realmd/sssd/adcli
+
+# AWS Key Pair name (must exist in the region)
+key_pair_name = "your-key-pair-name"
+
+# Windows Administrator password from your snapshots
+windows_admin_password = "YourSnapshotPassword"
+
+# Optional: Override default instance types
+# dc_instance_type            = "t3.medium"
+# win_client_instance_type    = "t3.small"
+# linux_client_instance_type  = "t3.small"
+
+# Optional: Override default VPC CIDR
+# vpc_cidr = "10.0.0.0/16"
