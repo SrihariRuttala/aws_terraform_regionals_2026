@@ -1,7 +1,7 @@
 variable "num_competitors" {
   description = "Number of competitors (max 10)"
   type        = number
-  default     = 10
+  default     = 1
 
   validation {
     condition     = var.num_competitors >= 1 && var.num_competitors <= 10
@@ -61,7 +61,7 @@ variable "key_pair_name" {
 variable "aws_region" {
   description = "AWS region for deployment"
   type        = string
-  default     = "us-east-1"
+  default     = "us-east-2"
 }
 
 variable "windows_admin_password" {

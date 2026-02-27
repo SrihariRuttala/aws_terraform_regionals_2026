@@ -7,23 +7,6 @@ resource "aws_instance" "dc" {
   key_name               = var.key_pair_name
   vpc_security_group_ids = [var.windows_sg_id, var.intra_subnet_sg_ids[count.index]]
 
-  user_data = <<-EOF
-    <powershell>
-    # Set DNS to loopback for DC
-    $adapter = Get-NetAdapter | Where-Object {$_.Status -eq "Up"}
-    Set-DnsClientServerAddress -InterfaceIndex $adapter.ifIndex -ServerAddresses ("127.0.0.1")
-    
-    # Promote to Domain Controller
-    Import-Module ADDSDeployment
-    Install-ADDSForest `
-      -DomainName "securecorp.local" `
-      -DomainNetbiosName "SECURECORP" `
-      -SafeModeAdministratorPassword (ConvertTo-SecureString "P@ssw0rd" -AsPlainText -Force) `
-      -InstallDns:$true `
-      -Force:$true `
-      -NoRebootOnCompletion:$false
-    </powershell>
-  EOF
 
   tags = {
     Name = "competitor-${format("%02d", count.index + 1)}-dc"
